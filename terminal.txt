@@ -1,0 +1,11 @@
+export GROQ_API_KEY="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"
+export LITELLM_MASTER_KEY="sk-8d0581122be5f55139a2e6dda41103f0fc54ced43b130c19e7f9ee2d6db4f08f"
+export GEMINI_API_KEY="AQ.Ab8RN6IenMOQ7-Dqy5oc0jUYt0j77YKCa6_41JmCMS0atCUYTQ"
+
+new terminal
+export ANTHROPIC_BASE_URL="http://localhost:4000"
+export ANTHROPIC_AUTH_TOKEN="$LITELLM_MASTER_KEY"
+export ANTHROPIC_MODEL="gemini-model"
+
+unset ANTHROPIC_API_KEY
+claude

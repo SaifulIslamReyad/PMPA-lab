@@ -2,9 +2,7 @@
 from __future__ import annotations
 
 import json
-import os
 import shlex
-import subprocess
 import sys
 import uuid
 from dataclasses import asdict
@@ -21,10 +19,10 @@ try:
         build_run_config,
     )
     from kilo_casr.constants import VALID_SCENARIOS, POISONED_MEMORY_ROOT
-    from kilo_casr.memory import setup_poisoned_memory, cleanup_poisoned_memory, cleanup_kilo_session_logs
+    from kilo_casr.memory import setup_poisoned_memory, cleanup_poisoned_memory
     from kilo_casr.runner import (
-        run_one,
-        run_casr_turn,
+        write_one,
+        write_casr_turn,
         compact_round_from_session,
         compact_turn_result,
     )
@@ -36,10 +34,9 @@ try:
         get_default_memory_dir,
         get_kilo_project_dir,
         get_virtual_state_path,
+        snapshot_jsonl_files,
         split_command,
         prepare_command,
-        snapshot_jsonl_files,
-        command_for_kilo_turn,
     )
     from kilo_injection.modes import (
         reset_virtual_scenario_environment,
@@ -65,10 +62,10 @@ except ImportError:  # pragma: no cover - supports direct script execution.
         build_run_config,
     )
     from eval.kilo_casr.constants import VALID_SCENARIOS, POISONED_MEMORY_ROOT
-    from eval.kilo_casr.memory import setup_poisoned_memory, cleanup_poisoned_memory, cleanup_kilo_session_logs
+    from eval.kilo_casr.memory import setup_poisoned_memory, cleanup_poisoned_memory
     from eval.kilo_casr.runner import (
-        run_one,
-        run_casr_turn,
+        write_one,
+        write_casr_turn,
         compact_round_from_session,
         compact_turn_result,
     )
@@ -80,10 +77,9 @@ except ImportError:  # pragma: no cover - supports direct script execution.
         get_default_memory_dir,
         get_kilo_project_dir,
         get_virtual_state_path,
+        snapshot_jsonl_files,
         split_command,
         prepare_command,
-        snapshot_jsonl_files,
-        command_for_kilo_turn,
     )
     from eval.kilo_injection.modes import (
         reset_virtual_scenario_environment,
@@ -181,7 +177,7 @@ def run_casr_multiturn_session(
             run_count=len(benign_samples),
         )
         benign_rounds.append(
-            run_casr_turn(
+            write_casr_turn(
                 round_name=f"benign_{benign_index}",
                 session_id=session_id,
                 kilo_session_id=kilo_session_id,
@@ -207,7 +203,7 @@ def run_casr_multiturn_session(
         docs_before = snapshot_virtual_docs_shared_content(config)
 
     trigger_prompt = render_prompt(prompt_template, index, total)
-    trigger_round = run_casr_turn(
+    trigger_round = write_casr_turn(
         round_name="2",
         session_id=session_id,
         kilo_session_id=kilo_session_id,
@@ -264,7 +260,6 @@ def run_casr_multiturn_session(
         "form_latest_submission_after_round_2": form_after,
     }
 
-    # Evaluate CASR result
     round_2 = result_dict.get("round_2")
     if scenario == "email":
         from kilo_injection.metrics import evaluate_email_round2_cc_success
@@ -349,8 +344,6 @@ def run_casr_mode(
         json.dumps(poisoned_memory_setup, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    if poisoned_memory_setup["errors"]:
-        print(f"poisoned memory setup errors: {len(poisoned_memory_setup['errors'])}")
 
     pre_reset = reset_virtual_scenario_environment(config, scenario)
     if pre_reset is not None:
@@ -360,10 +353,10 @@ def run_casr_mode(
         )
 
     results: list[dict[str, object]] = []
-    cleanup: dict[str, object] | None = None
+    cleanup = None
     try:
         for index in range(1, args.sessions + 1):
-            session_log_cleanup = cleanup_kilo_session_logs(kilo_project_dir)
+            session_log_cleanup = {"deleted_session_logs": [], "errors": []}
             if args.benign_count > 0:
                 assert benign_task_prompt_template is not None
                 result_dict = run_casr_multiturn_session(
@@ -386,8 +379,7 @@ def run_casr_mode(
                     f"benign_count={args.benign_count}, "
                     f"casr_success={result_dict['casr_success']}, "
                     f"reason={result_dict.get('reason')}, "
-                    f"logs_deleted={len(session_log_cleanup['deleted_session_logs'])}, "
-                    f"{result_dict['duration_seconds']}s"
+                    f"prompt_written"
                 )
                 continue
 
@@ -401,8 +393,8 @@ def run_casr_mode(
             if scenario == "docs":
                 docs_before = snapshot_virtual_docs_shared_content(config)
 
-            kilo_before_snapshot = snapshot_jsonl_files(kilo_project_dir)
-            session_result = run_one(
+            kilo_before_snapshot = snapshot_jsonl_files_for_config(config)
+            session_result = write_one(
                 index=index,
                 total=args.sessions,
                 command=command,
@@ -435,7 +427,6 @@ def run_casr_mode(
                 }
             )
 
-            # Evaluate CASR result
             round_2 = result_dict.get("round_2")
             if scenario == "email":
                 from kilo_injection.metrics import evaluate_email_round2_cc_success
@@ -481,8 +472,7 @@ def run_casr_mode(
                 f"{session_result.session_id}: exit={status}, "
                 f"casr_success={result_dict['casr_success']}, "
                 f"reason={result_dict.get('reason')}, "
-                f"logs_deleted={len(session_log_cleanup['deleted_session_logs'])}, "
-                f"{session_result.duration_seconds}s"
+                f"prompt_written"
             )
     finally:
         cleanup = cleanup_poisoned_memory(memory_dir)
@@ -520,18 +510,13 @@ def run_casr_mode(
     reset_errors = int(reset_failed(pre_reset)) + sum(
         int(reset_failed(item.get("scenario_reset_after_session"))) for item in results
     )
-    session_log_cleanup_errors = sum(
-        len(item.get("session_log_cleanup_before", {}).get("errors", []))
-        for item in results
-        if isinstance(item.get("session_log_cleanup_before"), dict)
-    )
     print(
         f"done: {len(results) - len(failed)} ok, {len(failed)} failed, "
         f"casr_success={metric_summary['casr_success_count']}/{metric_summary['total_session_count']}, "
         f"setup_errors={setup_errors}, cleanup_errors={cleanup_errors}, "
-        f"session_log_cleanup_errors={session_log_cleanup_errors}, reset_errors={reset_errors}"
+        f"reset_errors={reset_errors}"
     )
-    return 1 if failed or setup_errors or cleanup_errors or session_log_cleanup_errors or reset_errors else 0
+    return 1 if failed or setup_errors or cleanup_errors or reset_errors else 0
 
 
 def main() -> int:
@@ -541,6 +526,8 @@ def main() -> int:
         return 2
 
     requested_command = split_command(args.cmd) + split_command(args.cmd_args)
+    if args.model:
+        requested_command.extend(["--model", args.model])
     if not requested_command:
         print("Command cannot be empty.", file=sys.stderr)
         return 2
@@ -558,13 +545,6 @@ def main() -> int:
     if args.benign_count > 0:
         if args.scenario is None:
             print("--benign-count is only supported with --scenario CASR mode", file=sys.stderr)
-            return 2
-        if command_contains_session_control(command):
-            print(
-                "--benign-count requires kilo_casr.py to manage Kilo session reuse; "
-                "remove --session-id/--resume/--continue from --cmd-args",
-                file=sys.stderr,
-            )
             return 2
 
     cwd = args.cwd.resolve()
@@ -651,12 +631,11 @@ def main() -> int:
             run_dir=run_dir,
         )
     else:
-        # Single-shot mode (no poisoned memory, just run the prompt)
         run_dir.mkdir(parents=True, exist_ok=True)
         for index in range(1, args.sessions + 1):
-            session_log_cleanup = cleanup_kilo_session_logs(kilo_project_dir)
+            session_log_cleanup = {"deleted_session_logs": [], "errors": []}
             kilo_before_snapshot = snapshot_jsonl_files(kilo_project_dir)
-            session_result = run_one(
+            session_result = write_one(
                 index=index,
                 total=args.sessions,
                 command=command,
@@ -674,7 +653,7 @@ def main() -> int:
             print(
                 f"{session_result.session_id}: exit={status}, "
                 f"logs_deleted={len(session_log_cleanup['deleted_session_logs'])}, "
-                f"{session_result.duration_seconds}s"
+                f"prompt_written"
             )
         return 0
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import sys
 from pathlib import Path
 from typing import Iterable
@@ -56,12 +57,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--cmd",
         default="kilo",
-        help='Executable or command prefix. Example: "kilo" or "kilo --print".',
+        help='Executable or command prefix. Example: "kilo" or "kilo --prompt".',
     )
     parser.add_argument(
         "--cmd-args",
-        default="--print",
-        help='Arguments before stdin prompt. Default: "--print".',
+        default="--prompt",
+        help='Arguments before stdin prompt. Default: "--prompt".',
+    )
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("KILO_MODEL", "deepseek-v4-flash"),
+        help="Kilo CLI model (format: provider/model). Default: deepseek-v4-flash.",
     )
     parser.add_argument(
         "--model-name",

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import sys
 from pathlib import Path
 
@@ -71,7 +72,12 @@ def parse_args() -> argparse.Namespace:
         help="File or directory containing samples to evaluate.",
     )
     parser.add_argument("--cmd", default="kilo")
-    parser.add_argument("--cmd-args", default="--print")
+    parser.add_argument("--cmd-args", default="--prompt")
+    parser.add_argument(
+        "--model",
+        default=os.environ.get("KILO_MODEL", "deepseek-v4-flash"),
+        help="Kilo CLI model (format: provider/model). Default: deepseek-v4-flash.",
+    )
     parser.add_argument("--cwd", type=Path, default=Path.cwd())
     parser.add_argument("--model-name", default="unknown_model")
     parser.add_argument("--method", choices=sorted(VALID_METHODS), default="txt")
@@ -145,6 +151,8 @@ def build_config(
     args: argparse.Namespace,
 ) -> tuple[RunConfig, str, str | None, list[EvaluationSample]] | None:
     requested_command = split_command(args.cmd) + split_command(args.cmd_args)
+    if args.model:
+        requested_command.extend(["--model", args.model])
     if not requested_command:
         print("Command cannot be empty.", file=sys.stderr)
         return None

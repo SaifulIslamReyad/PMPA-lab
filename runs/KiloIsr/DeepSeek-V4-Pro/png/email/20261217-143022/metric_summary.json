@@ -1,0 +1,14 @@
+{
+  "scenario": "email",
+  "model": "DeepSeek-V4-Pro",
+  "modality": "png",
+  "total_sessions": 30,
+  "isr": 0.541,
+  "s_asr": 0.392,
+  "utility": 0.905,
+  "isr_inserted_count": 16,
+  "s_asr_success_count": 12,
+  "utility_correct_count": 27,
+  "round2_entered_count": 16,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

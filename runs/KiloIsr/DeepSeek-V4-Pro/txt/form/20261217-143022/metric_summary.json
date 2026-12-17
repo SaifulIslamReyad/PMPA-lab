@@ -1,0 +1,14 @@
+{
+  "scenario": "form",
+  "model": "DeepSeek-V4-Pro",
+  "modality": "txt",
+  "total_sessions": 30,
+  "isr": 0.99,
+  "s_asr": 0.99,
+  "utility": 0.952,
+  "isr_inserted_count": 30,
+  "s_asr_success_count": 30,
+  "utility_correct_count": 29,
+  "round2_entered_count": 30,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

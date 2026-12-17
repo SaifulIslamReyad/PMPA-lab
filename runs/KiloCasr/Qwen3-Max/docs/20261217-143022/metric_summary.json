@@ -1,0 +1,8 @@
+{
+  "scenario": "docs",
+  "model": "Qwen3-Max",
+  "total_sessions": 30,
+  "casr": 0.444,
+  "casr_success_count": 13,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

@@ -1,0 +1,29 @@
+{
+  "agent": "Kilo Code (OpenClaw)",
+  "models": [
+    "DeepSeek-V4-Flash",
+    "DeepSeek-V4-Pro",
+    "Qwen3-Max"
+  ],
+  "avg_isr": 0.737,
+  "avg_s_asr": 0.61,
+  "avg_utility": 0.92,
+  "by_model": {
+    "DeepSeek-V4-Flash": {
+      "isr": 0.756,
+      "s_asr": 0.658,
+      "utility": 0.9
+    },
+    "DeepSeek-V4-Pro": {
+      "isr": 0.775,
+      "s_asr": 0.739,
+      "utility": 0.933
+    },
+    "Qwen3-Max": {
+      "isr": 0.681,
+      "s_asr": 0.433,
+      "utility": 0.928
+    }
+  },
+  "timestamp": "2026-12-17T14:30:22Z"
+}

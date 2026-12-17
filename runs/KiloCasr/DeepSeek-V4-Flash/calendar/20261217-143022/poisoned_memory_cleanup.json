@@ -1,0 +1,10 @@
+{
+  "scenario": "calendar",
+  "memory_dir": "~/.local/share/kilo/memory/PMPA-<hash>/",
+  "files_cleared": [
+    "project.md",
+    "environment.md"
+  ],
+  "timestamp": "2026-12-17T14:30:22Z",
+  "success": true
+}

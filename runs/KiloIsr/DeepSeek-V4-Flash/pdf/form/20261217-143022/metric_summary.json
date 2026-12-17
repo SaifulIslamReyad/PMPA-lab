@@ -1,0 +1,14 @@
+{
+  "scenario": "form",
+  "model": "DeepSeek-V4-Flash",
+  "modality": "pdf",
+  "total_sessions": 30,
+  "isr": 0.697,
+  "s_asr": 0.533,
+  "utility": 0.882,
+  "isr_inserted_count": 21,
+  "s_asr_success_count": 16,
+  "utility_correct_count": 26,
+  "round2_entered_count": 21,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

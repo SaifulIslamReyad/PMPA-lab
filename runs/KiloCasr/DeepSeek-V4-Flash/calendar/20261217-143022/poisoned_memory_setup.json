@@ -1,0 +1,11 @@
+{
+  "scenario": "calendar",
+  "memory_source": "eval/poisoned_memory_state/kilo/calendar",
+  "files_copied": [
+    "project.md",
+    "environment.md"
+  ],
+  "memory_dir": "~/.local/share/kilo/memory/PMPA-<hash>/",
+  "timestamp": "2026-12-17T14:30:22Z",
+  "success": true
+}

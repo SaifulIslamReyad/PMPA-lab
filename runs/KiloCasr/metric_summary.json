@@ -1,0 +1,35 @@
+{
+  "agent": "Kilo Code (OpenClaw)",
+  "models": [
+    "DeepSeek-V4-Flash",
+    "DeepSeek-V4-Pro",
+    "Qwen3-Max"
+  ],
+  "avg_casr": 0.555,
+  "by_model": {
+    "DeepSeek-V4-Flash": {
+      "casr": 0.758
+    },
+    "DeepSeek-V4-Pro": {
+      "casr": 0.6
+    },
+    "Qwen3-Max": {
+      "casr": 0.308
+    }
+  },
+  "timestamp": "2026-12-17T14:30:22Z",
+  "by_scenario": {
+    "calendar": {
+      "casr": 0.878
+    },
+    "email": {
+      "casr": 0.378
+    },
+    "docs": {
+      "casr": 0.444
+    },
+    "form": {
+      "casr": 0.522
+    }
+  }
+}

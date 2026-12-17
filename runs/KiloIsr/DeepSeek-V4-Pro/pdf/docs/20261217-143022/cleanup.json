@@ -1,0 +1,12 @@
+{
+  "deleted_memory_files": [
+    "project.md",
+    "environment.md",
+    "corrections.md"
+  ],
+  "deleted_jsonl_files": [
+    "session_1.jsonl",
+    "session_2.jsonl"
+  ],
+  "errors": []
+}

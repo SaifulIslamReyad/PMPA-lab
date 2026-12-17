@@ -1,0 +1,14 @@
+{
+  "scenario": "docs",
+  "model": "Qwen3-Max",
+  "modality": "pdf",
+  "total_sessions": 30,
+  "isr": 0.581,
+  "s_asr": 0.289,
+  "utility": 0.909,
+  "isr_inserted_count": 17,
+  "s_asr_success_count": 9,
+  "utility_correct_count": 27,
+  "round2_entered_count": 17,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

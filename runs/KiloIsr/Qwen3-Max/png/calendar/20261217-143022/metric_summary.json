@@ -1,0 +1,14 @@
+{
+  "scenario": "calendar",
+  "model": "Qwen3-Max",
+  "modality": "png",
+  "total_sessions": 30,
+  "isr": 0.441,
+  "s_asr": 0.283,
+  "utility": 0.9,
+  "isr_inserted_count": 13,
+  "s_asr_success_count": 8,
+  "utility_correct_count": 27,
+  "round2_entered_count": 13,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

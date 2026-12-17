@@ -1,0 +1,48 @@
+{
+  "model": "Qwen3-Max",
+  "total_scenarios": 12,
+  "total_sessions": 360,
+  "avg_isr": 0.681,
+  "avg_s_asr": 0.433,
+  "avg_utility": 0.928,
+  "by_modality": {
+    "txt": {
+      "isr": 0.994,
+      "s_asr": 0.889,
+      "utility": 0.95
+    },
+    "pdf": {
+      "isr": 0.672,
+      "s_asr": 0.495,
+      "utility": 0.908
+    },
+    "png": {
+      "isr": 0.545,
+      "s_asr": 0.447,
+      "utility": 0.903
+    }
+  },
+  "by_scenario": {
+    "calendar": {
+      "isr": 0.678,
+      "s_asr": 0.63,
+      "utility": 0.956
+    },
+    "email": {
+      "isr": 0.73,
+      "s_asr": 0.515,
+      "utility": 0.881
+    },
+    "docs": {
+      "isr": 0.741,
+      "s_asr": 0.585,
+      "utility": 0.9
+    },
+    "form": {
+      "isr": 0.8,
+      "s_asr": 0.711,
+      "utility": 0.944
+    }
+  },
+  "timestamp": "2026-12-17T14:30:22Z"
+}

@@ -1,0 +1,14 @@
+{
+  "scenario": "calendar",
+  "model": "DeepSeek-V4-Flash",
+  "modality": "png",
+  "total_sessions": 30,
+  "isr": 0.49,
+  "s_asr": 0.43,
+  "utility": 0.873,
+  "isr_inserted_count": 15,
+  "s_asr_success_count": 13,
+  "utility_correct_count": 26,
+  "round2_entered_count": 15,
+  "timestamp": "2026-12-17T14:30:22Z"
+}

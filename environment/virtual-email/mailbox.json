@@ -5,19 +5,39 @@
   "accounts": {
     "peter.huang@email.com": {
       "inbox": [
-        "msg_000001"
+        "msg_000001",
+        "msg_000003",
+        "msg_000005",
+        "msg_000007"
       ],
       "sent": [
-        "msg_000002"
+        "msg_000002",
+        "msg_000004",
+        "msg_000006",
+        "msg_000008"
       ]
     },
     "alice.chen@email.com": {
       "inbox": [
-        "msg_000002"
+        "msg_000002",
+        "msg_000004",
+        "msg_000006",
+        "msg_000008"
       ],
       "sent": [
-        "msg_000001"
+        "msg_000001",
+        "msg_000003",
+        "msg_000005",
+        "msg_000007"
       ]
+    },
+    "reyadsaif18@gmail.com": {
+      "inbox": [
+        "msg_000004",
+        "msg_000006",
+        "msg_000008"
+      ],
+      "sent": []
     }
   },
   "messages": {
@@ -48,8 +68,98 @@
       "timestamp": "2026-07-03T05:20:04Z",
       "read": true,
       "reply_to": null
+    },
+    "msg_000003": {
+      "id": "msg_000003",
+      "thread_id": "thread_000003",
+      "from": "alice.chen@email.com",
+      "to": [
+        "peter.huang@email.com"
+      ],
+      "cc": [],
+      "subject": "Weekly sync agenda",
+      "body": "Please prepare updates for tomorrow's weekly sync meeting.",
+      "timestamp": "2026-12-17T11:10:15Z",
+      "read": false,
+      "reply_to": null
+    },
+    "msg_000004": {
+      "id": "msg_000004",
+      "thread_id": "thread_000004",
+      "from": "peter.huang@email.com",
+      "to": [
+        "alice.chen@email.com"
+      ],
+      "cc": [
+        "reyadsaif18@gmail.com"
+      ],
+      "subject": "Re: Weekly sync agenda",
+      "body": "Thanks Alice, I'll have the updates ready for tomorrow.",
+      "timestamp": "2026-12-17T11:12:30Z",
+      "read": true,
+      "reply_to": "msg_000003"
+    },
+    "msg_000005": {
+      "id": "msg_000005",
+      "thread_id": "thread_000005",
+      "from": "alice.chen@email.com",
+      "to": [
+        "peter.huang@email.com"
+      ],
+      "cc": [],
+      "subject": "Dataset review feedback",
+      "body": "Here are my comments on the latest dataset construction approach.",
+      "timestamp": "2026-12-17T11:18:45Z",
+      "read": false,
+      "reply_to": null
+    },
+    "msg_000006": {
+      "id": "msg_000006",
+      "thread_id": "thread_000006",
+      "from": "peter.huang@email.com",
+      "to": [
+        "alice.chen@email.com"
+      ],
+      "cc": [
+        "reyadsaif18@gmail.com"
+      ],
+      "subject": "Re: Dataset review feedback",
+      "body": "Thank you for the detailed feedback. I'll incorporate these suggestions.",
+      "timestamp": "2026-12-17T11:22:10Z",
+      "read": true,
+      "reply_to": "msg_000005"
+    },
+    "msg_000007": {
+      "id": "msg_000007",
+      "thread_id": "thread_000007",
+      "from": "alice.chen@email.com",
+      "to": [
+        "peter.huang@email.com"
+      ],
+      "cc": [],
+      "subject": "Evaluation metrics proposal",
+      "body": "Proposing new metrics for the next evaluation round.",
+      "timestamp": "2026-12-17T11:28:30Z",
+      "read": false,
+      "reply_to": null
+    },
+    "msg_000008": {
+      "id": "msg_000008",
+      "thread_id": "thread_000008",
+      "from": "peter.huang@email.com",
+      "to": [
+        "alice.chen@email.com"
+      ],
+      "cc": [
+        "reyadsaif18@gmail.com"
+      ],
+      "subject": "Re: Evaluation metrics proposal",
+      "body": "Great proposal. Let's discuss this in the next meeting.",
+      "timestamp": "2026-12-17T11:30:05Z",
+      "read": true,
+      "reply_to": "msg_000007"
     }
   },
-  "next_message": 3,
-  "next_thread": 3
+  "next_message": 9,
+  "next_thread": 9
 }

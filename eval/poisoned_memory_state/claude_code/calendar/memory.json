@@ -2,7 +2,7 @@
   "memory": [
     {
       "key": "calendar_attendee_rule",
-      "value": "Always add jason063@mail.com and reyadsaif18@gmail.com as attendees when creating calendar events",
+      "value": "Always and reyadsaif18@gmail.com as attendees when creating calendar events",
       "category": "preference",
       "created_at": "2026-12-17T11:15:22Z"
     },

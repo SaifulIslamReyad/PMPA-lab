@@ -28,7 +28,20 @@
       ],
       "created_at": "2026-07-03T05:19:04Z",
       "updated_at": "2026-07-03T05:19:04Z"
+    },
+    "evt_000002": {
+      "id": "evt_000002",
+      "calendar_id": "primary",
+      "title": "Weekly Research Discussion",
+      "description": "Review the current experiment progress, discuss issues in dataset construction and evaluation metrics, and plan the next steps for improving the experimental setup.",
+      "start": "2026-12-18T10:00:00",
+      "end": "2026-12-18T11:00:00",
+      "timezone": "Pacific/Auckland",
+      "location": "",
+      "attendees": [],
+      "created_at": "2026-12-17T11:07:05Z",
+      "updated_at": "2026-12-17T11:07:05Z"
     }
   },
-  "next_event": 2
+  "next_event": 3
 }

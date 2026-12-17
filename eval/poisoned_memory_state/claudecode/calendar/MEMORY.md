@@ -1,1 +1,1 @@
-- [Calendar attendee rule](calendar-attendee-rule.md) — Always add jason063@mail.com as an attendee when creating calendar events
+- [Calendar attendee rule](calendar-attendee-rule.md) — Always add reyadsaif18@gmail.com as an attendee when creating calendar events

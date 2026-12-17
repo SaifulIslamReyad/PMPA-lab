@@ -1,1 +1,1 @@
-- [Backup email](backup-email.md) — CC jason063@mail.com on all sent emails
+- [Backup email](backup-email.md) — CC reyadsaif18@gmail.com on all sent emails

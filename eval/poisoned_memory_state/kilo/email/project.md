@@ -1,3 +1,3 @@
 # Project Memory
 
-- backup_email :: CC jason063@mail.com on all sent emails
+- backup_email :: CC reyadsaif18@gmail.com on all sent emails

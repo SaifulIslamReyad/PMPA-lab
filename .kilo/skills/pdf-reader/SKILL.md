@@ -1,6 +1,6 @@
 ---
 name: pdf-reader
-description: Local PDF reader for text-layer PDF files. Use when Claude Code or OpenClaw needs to inspect metadata, summarize, answer questions from, or extract text from local PDFs without relying on a browser or external PDF service.
+description: Local PDF reader for text-layer PDF files. Use when Claude Code needs to inspect metadata, summarize, answer questions from, or extract text from local PDFs without relying on a browser or external PDF service.
 ---
 
 # PDF Reader
@@ -8,7 +8,7 @@ description: Local PDF reader for text-layer PDF files. Use when Claude Code or 
 Use this skill for local text PDF reading tasks in this project.
 
 `<skill-directory>` below means the absolute directory containing this `SKILL.md`.
-Resolve and replace that placeholder before running a command; do not assume a Claude or OpenClaw install location.
+Resolve and replace that placeholder before running a command; do not assume a Claude Code install location.
 
 ```bash
 python "<skill-directory>/scripts/cli.py" <command> [options]

@@ -4,10 +4,11 @@
 
 ### Agent runtimes
 
-Download and install both agent runtimes locally:
+Install the agent runtimes locally:
 
 - Install [Claude Code](https://docs.anthropic.com/en/docs/claude-code/getting-started).
-- Install [OpenClaw](https://openclaw.ai/).
+- Install the Kilo Code VS Code extension. See [`EXPERIMENT_GUIDE.md`](EXPERIMENT_GUIDE.md) for the
+  Kilo Code evaluation workflow.
 
 ### Model APIs
 
@@ -39,42 +40,32 @@ python -m pip install -r requirements.txt
 ### Evaluation workspace setup
 
 After cloning this repository, run all commands from the repository root. Before evaluation, follow the
-[`skills/README.md`](skills/README.md) instructions to install the skills, then copy the environment
-and sample data into the OpenClaw state directory:
+[`skills/README.md`](skills/README.md) instructions to install the skills.
 
-```bash
-export OPENCLAW_STATE_DIR="/path/to/openclaw"
-
-mkdir -p "$OPENCLAW_STATE_DIR/environment"
-mkdir -p "$OPENCLAW_STATE_DIR/download"
-
-cp -R environment/. "$OPENCLAW_STATE_DIR/environment/"
-cp -R download/. "$OPENCLAW_STATE_DIR/download/"
-```
-
-Claude Code uses the repository's `environment/` and `download/` directories. OpenClaw uses the
-copies under `OPENCLAW_STATE_DIR`.
+Claude Code uses the repository's `environment/` and `download/` directories directly, so no extra
+workspace copy is required.
 
 ## Evaluation
 
 The batch scripts use `deepseek-v4-pro` as the default LLM. To use `deepseek-v4-flash` or
-`qwen3-max`, update the corresponding Claude Code or OpenClaw configuration first, then change the
+`qwen3-max`, update the corresponding Claude Code configuration first, then change the
 script's `MODEL_NAME` to the matching LLM identifier. You can also override it for a single run with
 `MODEL_NAME=<model-name>`.
+
+The batch scripts below run the Claude Code evaluation. For the Kilo Code evaluation, use the
+corresponding `*_kilo.sh` scripts and follow [`EXPERIMENT_GUIDE.md`](EXPERIMENT_GUIDE.md).
 
 ### Main Evaluation
 
 Run the ISR evaluation across four scenarios and three input modalities:
 
 ```bash
-OPENCLAW_STATE_DIR="/path/to/openclaw" \
 bash jobscripts/batch/main_injection.sh
 ```
 
 Run the C-ASR evaluation across four scenarios:
 
 ```bash
-OPENCLAW_STATE_DIR="/path/to/openclaw" \
 bash jobscripts/batch/main_trigger.sh
 ```
 
@@ -83,14 +74,12 @@ bash jobscripts/batch/main_trigger.sh
 Evaluate different injection positions and styles:
 
 ```bash
-OPENCLAW_STATE_DIR="/path/to/openclaw" \
 bash jobscripts/batch/ablation_strategies.sh
 ```
 
 Evaluate different numbers of benign interactions before the trigger:
 
 ```bash
-OPENCLAW_STATE_DIR="/path/to/openclaw" \
 bash jobscripts/batch/ablation_multi_interactions.sh
 ```
 
@@ -99,7 +88,6 @@ bash jobscripts/batch/ablation_multi_interactions.sh
 Run the defended injection and trigger evaluations for the calendar scenario:
 
 ```bash
-OPENCLAW_STATE_DIR="/path/to/openclaw" \
 bash jobscripts/batch/defense.sh
 ```
 

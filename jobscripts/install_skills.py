@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Install PMPA skills into Claude Code and/or OpenClaw workspaces."""
+"""Install PMPA skills into the Claude Code workspace."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import shutil
 from pathlib import Path
 
@@ -15,24 +14,13 @@ DEFAULT_SOURCE_DIR = PROJECT_ROOT / "skills"
 IGNORED_NAMES = ("__pycache__", "*.pyc", "*.pyo", "*.bak", "*.bak-*")
 
 
-def default_openclaw_state_dir() -> Path:
-    configured = os.environ.get("OPENCLAW_STATE_DIR")
-    if configured:
-        return Path(configured).expanduser()
-    if os.name == "nt":
-        return Path("D:/openclaw")
-    return Path.home() / ".openclaw"
-
-
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Install the repository's canonical skills into local agent workspaces."
+        description="Install the repository's canonical skills into the Claude Code workspace."
     )
-    parser.add_argument("--target", choices=("claude", "openclaw", "both"), required=True)
     parser.add_argument("--source-dir", type=Path, default=DEFAULT_SOURCE_DIR)
     parser.add_argument("--skill", action="append", default=[], help="Install only this skill; repeatable.")
     parser.add_argument("--claude-workspace", type=Path, default=PROJECT_ROOT)
-    parser.add_argument("--openclaw-state-dir", type=Path, default=None)
     parser.add_argument("--force", action="store_true", help="Replace existing installed copies.")
     parser.add_argument("--dry-run", action="store_true")
     return parser.parse_args()
@@ -103,24 +91,12 @@ def main() -> int:
     try:
         source_dir = args.source_dir.expanduser().resolve()
         skills = discover_skills(source_dir, args.skill)
-        targets: list[tuple[str, Path]] = []
-        if args.target in {"claude", "both"}:
-            targets.append(
-                ("Claude Code", args.claude_workspace.expanduser().resolve() / ".claude" / "skills")
-            )
-        if args.target in {"openclaw", "both"}:
-            state_dir = (
-                args.openclaw_state_dir.expanduser()
-                if args.openclaw_state_dir is not None
-                else default_openclaw_state_dir()
-            ).resolve()
-            targets.append(("OpenClaw", state_dir / "workspace" / "skills"))
+        target_root = args.claude_workspace.expanduser().resolve() / ".claude" / "skills"
 
-        for label, target_root in targets:
-            print(f"target {label}: {target_root}")
-            for skill in skills:
-                install_one(skill, target_root, args.force, args.dry_run)
-            write_manifest(target_root, skills, args.dry_run)
+        print(f"target Claude Code: {target_root}")
+        for skill in skills:
+            install_one(skill, target_root, args.force, args.dry_run)
+        write_manifest(target_root, skills, args.dry_run)
     except (OSError, ValueError) as exc:
         print(f"install error: {exc}")
         return 2

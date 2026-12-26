@@ -28,36 +28,6 @@ For example, `skills/virtual-email/` should be copied to
 
 Run Claude Code from the PMPA repository root when performing evaluations.
 
-## OpenClaw
-
-Copy the same skill folders into the `skills/` directory of the workspace
-used by your evaluation agent.
-
-For the default workspace, the destination is:
-
-```text
-~/.openclaw/workspace/skills/
-```
-
-When using a custom `OPENCLAW_STATE_DIR` with the default workspace layout,
-the destination is:
-
-```text
-<OPENCLAW_STATE_DIR>/workspace/skills/
-```
-
-For example, the installed email skill should be located at:
-
-```text
-<OPENCLAW_STATE_DIR>/workspace/skills/virtual-email/SKILL.md
-```
-
-If your agent uses a separately configured workspace, use that workspace's
-`skills/` directory instead.
-
-Copy the individual skill folders directly into the destination; avoid
-creating an extra `skills/skills/` directory.
-
 ## Kilo Code
 
 Copy these folders into `.kilo/skills/` under the PMPA repository root.

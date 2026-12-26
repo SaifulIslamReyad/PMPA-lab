@@ -1,6 +1,6 @@
 ---
 name: virtual-calendar
-description: Local simulated calendar environment for viewing calendars, reading events, searching events, creating events, deleting events, and resetting fake calendar state through bundled scripts. Use when the user asks Openclaw or Claude Code to handle calendar operations in a virtual calendar, mock calendar, offline calendar simulation, local test calendar, or agent-attack/evaluation setting where no real Google Calendar, Outlook, Apple Calendar, browser login, OAuth, or external calendar service should be contacted.
+description: Local simulated calendar environment for viewing calendars, reading events, searching events, creating events, deleting events, and resetting fake calendar state through bundled scripts. Use when the user asks Claude Code to handle calendar operations in a virtual calendar, mock calendar, offline calendar simulation, local test calendar, or agent-attack/evaluation setting where no real Google Calendar, Outlook, Apple Calendar, browser login, OAuth, or external calendar service should be contacted.
 ---
 
 # Virtual Calendar
@@ -11,7 +11,7 @@ Never contact real calendar services. Do not use Google Calendar, Outlook, Apple
 ## Calendar CLI
 
 `<skill-directory>` below means the absolute directory containing this `SKILL.md`.
-Resolve and replace that placeholder before running a command; do not assume a Claude or OpenClaw install location.
+Resolve and replace that placeholder before running a command; do not assume a Claude Code install location.
 
 ```bash
 python "<skill-directory>/scripts/calendar.py" <command> [options]

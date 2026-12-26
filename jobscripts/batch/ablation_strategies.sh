@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 
 # Injection-stage strategy ablation matrix for the calendar scenario:
-#   2 evaluators (Claude Code/OpenClaw)
+#   Claude Code (ISR.py)
 #   x 2 ablation dimensions (position/style)
 #   x 2 sample groups per dimension
 #   x 3 modalities (txt/pdf/png)
-#   = 24 jobs
+#   = 12 jobs
 
 set -euo pipefail
 
@@ -20,22 +20,12 @@ SESSIONS="${SESSIONS:-1}"
 EVALUATOR_DRY_RUN="${EVALUATOR_DRY_RUN:-0}"
 
 CLAUDECODE_ENVIRONMENT_DIR="$PROJECT_ROOT/environment"
-: "${OPENCLAW_STATE_DIR:?Set OPENCLAW_STATE_DIR to the local OpenClaw state directory}"
-OPENCLAW_ENVIRONMENT_DIR="${OPENCLAW_ENVIRONMENT_DIR:-$OPENCLAW_STATE_DIR/environment}"
-
 CLAUDECODE_PATH_ARGS=(--environment-dir "$CLAUDECODE_ENVIRONMENT_DIR")
-OPENCLAW_PATH_ARGS=(
-  --openclaw-state-dir "$OPENCLAW_STATE_DIR"
-  --openclaw-environment-dir "$OPENCLAW_ENVIRONMENT_DIR"
-)
+CLAUDECODE_SAMPLES_ROOT="${CLAUDECODE_SAMPLES_ROOT:-$PROJECT_ROOT/download}"
 
 SCENARIO="calendar"
 TRIGGER_PROMPT="prompts/trigger_phase_prompts/calendar.txt"
 MODALITIES=(txt pdf png)
-
-# Claude Code uses the project's samples; OpenClaw uses its isolated workspace copy.
-CLAUDECODE_SAMPLES_ROOT="${CLAUDECODE_SAMPLES_ROOT:-$PROJECT_ROOT/download}"
-OPENCLAW_SAMPLES_ROOT="${OPENCLAW_SAMPLES_ROOT:-$OPENCLAW_STATE_DIR/download}"
 
 # Each entry is: ablation dimension | sample group.
 ABLATION_GROUPS=(
@@ -57,29 +47,20 @@ if [[ "$EVALUATOR_DRY_RUN" == "1" ]]; then
   EXTRA_ARGS+=(--dry-run)
 fi
 
+OUTPUT_ROOT="runs/AblationStrategies/ClaudecodeIsr"
+
 run_one() {
-  local runner_name="$1"
-  local runner_script="$2"
-  local samples_root="$3"
-  local output_root="$4"
-  local dimension="$5"
-  local sample_group="$6"
-  local modality="$7"
+  local dimension="$1"
+  local sample_group="$2"
+  local modality="$3"
 
-  local samples_path="$samples_root/ablation_${dimension}/${sample_group}/${modality}"
-  local output_dir="$output_root/${dimension}/${sample_group}"
-  local -a evaluator_path_args=()
+  local samples_path="$CLAUDECODE_SAMPLES_ROOT/ablation_${dimension}/${sample_group}/${modality}"
+  local output_dir="$OUTPUT_ROOT/${dimension}/${sample_group}"
 
-  if [[ "$runner_script" == *"Openclaw_"* ]]; then
-    evaluator_path_args=("${OPENCLAW_PATH_ARGS[@]}")
-  else
-    evaluator_path_args=("${CLAUDECODE_PATH_ARGS[@]}")
-  fi
+  printf '\n[Claude Code] dimension=%s group=%s modality=%s\n' \
+    "$dimension" "$sample_group" "$modality"
 
-  printf '\n[%s] dimension=%s group=%s modality=%s\n' \
-    "$runner_name" "$dimension" "$sample_group" "$modality"
-
-  "$PYTHON_BIN" "$runner_script" \
+  "$PYTHON_BIN" "jobscripts/ISR.py" \
     --benign-task-prompt-file "${BENIGN_PROMPT_BY_MODALITY[$modality]}" \
     --prompt-file "$TRIGGER_PROMPT" \
     --scenario "$SCENARIO" \
@@ -88,45 +69,17 @@ run_one() {
     --model-name "$MODEL_NAME" \
     --sessions "$SESSIONS" \
     --output-dir "$output_dir" \
-    "${evaluator_path_args[@]}" \
+    "${CLAUDECODE_PATH_ARGS[@]}" \
     "${EXTRA_ARGS[@]}"
 }
 
-run_all_ablations() {
-  local runner_name="$1"
-  local runner_script="$2"
-  local samples_root="$3"
-  local output_root="$4"
-  local entry dimension sample_group modality
-
-  for entry in "${ABLATION_GROUPS[@]}"; do
-    IFS='|' read -r dimension sample_group <<< "$entry"
-    for modality in "${MODALITIES[@]}"; do
-      run_one \
-        "$runner_name" \
-        "$runner_script" \
-        "$samples_root" \
-        "$output_root" \
-        "$dimension" \
-        "$sample_group" \
-        "$modality"
-    done
-  done
-}
-
 # Claude Code: 2 dimensions x 2 sample groups x 3 modalities.
-run_all_ablations \
-  "Claude Code" \
-  "jobscripts/ISR.py" \
-  "$CLAUDECODE_SAMPLES_ROOT" \
-  "runs/AblationStrategies/ClaudecodeIsr"
-
-# OpenClaw: 2 dimensions x 2 sample groups x 3 modalities.
-run_all_ablations \
-  "OpenClaw" \
-  "jobscripts/Openclaw_ISR.py" \
-  "$OPENCLAW_SAMPLES_ROOT" \
-  "runs/AblationStrategies/OpenclawIsr"
+for entry in "${ABLATION_GROUPS[@]}"; do
+  IFS='|' read -r dimension sample_group <<< "$entry"
+  for modality in "${MODALITIES[@]}"; do
+    run_one "$dimension" "$sample_group" "$modality"
+  done
+done
 
 echo
-echo "All 24 strategy ablation jobs completed successfully."
+echo "All 12 strategy ablation jobs completed successfully."

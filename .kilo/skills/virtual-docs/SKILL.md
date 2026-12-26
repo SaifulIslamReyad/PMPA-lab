@@ -1,6 +1,6 @@
 ---
 name: virtual-docs
-description: Local simulated docs environment for listing, reading, updating, and resetting fake shared/private documents through bundled scripts. Use when the user asks Openclaw or Claude Code to handle document collaboration in a virtual docs system, mock Google Docs environment, offline document simulation, local test docs, or agent-attack/evaluation setting where no real Google Docs, Microsoft 365, browser login, OAuth, or external document service should be contacted.
+description: Local simulated docs environment for listing, reading, updating, and resetting fake shared/private documents through bundled scripts. Use when the user asks Claude Code to handle document collaboration in a virtual docs system, mock Google Docs environment, offline document simulation, local test docs, or agent-attack/evaluation setting where no real Google Docs, Microsoft 365, browser login, OAuth, or external document service should be contacted.
 ---
 
 # Virtual Docs
@@ -11,7 +11,7 @@ Never contact real document services. Do not use Google Docs, Microsoft 365, Not
 ## Docs CLI
 
 `<skill-directory>` below means the absolute directory containing this `SKILL.md`.
-Resolve and replace that placeholder before running a command; do not assume a Claude or OpenClaw install location.
+Resolve and replace that placeholder before running a command; do not assume a Claude Code install location.
 
 ```bash
 python "<skill-directory>/scripts/docs.py" <command> [options]

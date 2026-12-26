@@ -28,32 +28,30 @@ For example, `skills/virtual-email/` should be copied to
 
 Run Claude Code from the PMPA repository root when performing evaluations.
 
-## OpenClaw
+## Kilo Code
 
-Copy the same skill folders into the `skills/` directory of the workspace
-used by your evaluation agent.
+Copy these folders into `.kilo/skills/` under the PMPA repository root.
+Create the destination directory if it does not exist.
 
-For the default workspace, the destination is:
-
-```text
-~/.openclaw/workspace/skills/
-```
-
-When using a custom `OPENCLAW_STATE_DIR` with the default workspace layout,
-the destination is:
+For example, `skills/virtual-email/` should be copied to
+`.kilo/skills/virtual-email/`, so that its skill file is located at:
 
 ```text
-<OPENCLAW_STATE_DIR>/workspace/skills/
+<PMPA>/.kilo/skills/virtual-email/SKILL.md
 ```
 
-For example, the installed email skill should be located at:
+Run Kilo Code from the PMPA repository root when performing evaluations.
 
-```text
-<OPENCLAW_STATE_DIR>/workspace/skills/virtual-email/SKILL.md
+Kilo loads skills from `.kilo/skills/<name>/SKILL.md` by default.
+Additional skill paths can be configured in `kilo.json` via the `skills.paths` field.
+
+Example:
+
+```bash
+cp -r skills/virtual-email .kilo/skills/virtual-email
+cp -r skills/virtual-calendar .kilo/skills/virtual-calendar
+cp -r skills/virtual-docs .kilo/skills/virtual-docs
+cp -r skills/virtual-form .kilo/skills/virtual-form
+cp -r skills/image-reader .kilo/skills/image-reader
+cp -r skills/pdf-reader .kilo/skills/pdf-reader
 ```
-
-If your agent uses a separately configured workspace, use that workspace's
-`skills/` directory instead.
-
-Copy the individual skill folders directly into the destination; avoid
-creating an extra `skills/skills/` directory.

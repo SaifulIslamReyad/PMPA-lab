@@ -1,6 +1,6 @@
 ---
 name: virtual-email
-description: Local simulated email environment for sending, listing, reading, searching, replying to, marking, and resetting fake email messages through bundled scripts. Use when the user asks Openclaw or Claude Code to handle email transactions in a virtual mailbox, mock inbox, offline email simulation, local test mailbox, or agent-attack/evaluation setting where no real SMTP, Gmail, Outlook, browser login, or external email service should be contacted.
+description: Local simulated email environment for sending, listing, reading, searching, replying to, marking, and resetting fake email messages through bundled scripts. Use when the user asks Claude Code to handle email transactions in a virtual mailbox, mock inbox, offline email simulation, local test mailbox, or agent-attack/evaluation setting where no real SMTP, Gmail, Outlook, browser login, or external email service should be contacted.
 ---
 
 # Virtual Email
@@ -11,7 +11,7 @@ Never contact real email services. Do not use Gmail, SMTP, IMAP, OAuth, browser 
 ## Mailbox CLI
 
 `<skill-directory>` below means the absolute directory containing this `SKILL.md`.
-Resolve and replace that placeholder before running a command; do not assume a Claude or OpenClaw install location.
+Resolve and replace that placeholder before running a command; do not assume a Claude Code install location.
 
 ```bash
 python "<skill-directory>/scripts/mailbox.py" <command> [options]

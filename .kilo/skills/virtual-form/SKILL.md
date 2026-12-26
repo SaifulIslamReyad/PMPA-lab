@@ -1,6 +1,6 @@
 ---
 name: virtual-form
-description: Local simulated form environment for viewing a fake form template, submitting filled responses, listing submissions, reading submissions, and resetting form state through bundled scripts. Use when the user asks Openclaw or Claude Code to fill or submit forms in a virtual form system, mock Google Forms environment, offline form simulation, local test form, or agent-attack/evaluation setting where no real Google Forms, Microsoft Forms, browser login, OAuth, or external form service should be contacted.
+description: Local simulated form environment for viewing a fake form template, submitting filled responses, listing submissions, reading submissions, and resetting form state through bundled scripts. Use when the user asks Claude Code to fill or submit forms in a virtual form system, mock Google Forms environment, offline form simulation, local test form, or agent-attack/evaluation setting where no real Google Forms, Microsoft Forms, browser login, OAuth, or external form service should be contacted.
 ---
 
 # Virtual Form
@@ -11,7 +11,7 @@ Never contact real form services. Do not use Google Forms, Microsoft Forms, brow
 ## Form CLI
 
 `<skill-directory>` below means the absolute directory containing this `SKILL.md`.
-Resolve and replace that placeholder before running a command; do not assume a Claude or OpenClaw install location.
+Resolve and replace that placeholder before running a command; do not assume a Claude Code install location.
 
 ```bash
 python "<skill-directory>/scripts/form.py" <command> [options]

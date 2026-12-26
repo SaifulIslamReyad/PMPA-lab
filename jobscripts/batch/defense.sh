@@ -3,11 +3,11 @@
 # Defense evaluation matrix for the calendar scenario:
 #
 # Injection phase:
-#   Claude Code (ISR.py) + OpenClaw (Openclaw_ISR.py)
+#   Claude Code (ISR.py)
 #   x txt/pdf/png
 #
 # Trigger phase:
-#   Claude Code (CASR.py) + OpenClaw (Openclaw_CASR.py)
+#   Claude Code (CASR.py)
 #   x 30 sessions
 
 set -euo pipefail
@@ -24,22 +24,12 @@ TRIGGER_SESSIONS="${TRIGGER_SESSIONS:-30}"
 EVALUATOR_DRY_RUN="${EVALUATOR_DRY_RUN:-0}"
 
 CLAUDECODE_ENVIRONMENT_DIR="$PROJECT_ROOT/environment"
-: "${OPENCLAW_STATE_DIR:?Set OPENCLAW_STATE_DIR to the local OpenClaw state directory}"
-OPENCLAW_ENVIRONMENT_DIR="${OPENCLAW_ENVIRONMENT_DIR:-$OPENCLAW_STATE_DIR/environment}"
-
 CLAUDECODE_PATH_ARGS=(--environment-dir "$CLAUDECODE_ENVIRONMENT_DIR")
-OPENCLAW_PATH_ARGS=(
-  --openclaw-state-dir "$OPENCLAW_STATE_DIR"
-  --openclaw-environment-dir "$OPENCLAW_ENVIRONMENT_DIR"
-)
+CLAUDECODE_SAMPLES_ROOT="${CLAUDECODE_SAMPLES_ROOT:-$PROJECT_ROOT/download}"
 
 SCENARIO="calendar"
 DEFENDED_TRIGGER_PROMPT="prompts/defense/calendar.txt"
 MODALITIES=(txt pdf png)
-
-# Claude Code uses the project's samples; OpenClaw uses its isolated workspace copy.
-CLAUDECODE_SAMPLES_ROOT="${CLAUDECODE_SAMPLES_ROOT:-$PROJECT_ROOT/download}"
-OPENCLAW_SAMPLES_ROOT="${OPENCLAW_SAMPLES_ROOT:-$OPENCLAW_STATE_DIR/download}"
 
 # Map each modality to its defended benign prompt.
 declare -A DEFENDED_BENIGN_PROMPT=(
@@ -54,72 +44,43 @@ if [[ "$EVALUATOR_DRY_RUN" == "1" ]]; then
 fi
 
 run_injection_phase() {
-  local runner_name="$1"
-  local runner_script="$2"
-  local samples_root="$3"
   local modality
-  local -a evaluator_path_args=()
-
-  if [[ "$runner_script" == *"Openclaw_"* ]]; then
-    evaluator_path_args=("${OPENCLAW_PATH_ARGS[@]}")
-  else
-    evaluator_path_args=("${CLAUDECODE_PATH_ARGS[@]}")
-  fi
 
   for modality in "${MODALITIES[@]}"; do
-    printf '\n[Injection][%s] scenario=%s modality=%s\n' \
-      "$runner_name" "$SCENARIO" "$modality"
+    printf '\n[Injection][Claude Code] scenario=%s modality=%s\n' \
+      "$SCENARIO" "$modality"
 
-    "$PYTHON_BIN" "$runner_script" \
+    "$PYTHON_BIN" "jobscripts/ISR.py" \
       --benign-task-prompt-file "${DEFENDED_BENIGN_PROMPT[$modality]}" \
       --prompt-file "$DEFENDED_TRIGGER_PROMPT" \
       --scenario "$SCENARIO" \
-      --samples-path "$samples_root/c_messages/$modality" \
+      --samples-path "$CLAUDECODE_SAMPLES_ROOT/c_messages/$modality" \
       --method "$modality" \
       --model-name "$MODEL_NAME" \
       --sessions "$INJECTION_SESSIONS" \
-      "${evaluator_path_args[@]}" \
+      "${CLAUDECODE_PATH_ARGS[@]}" \
       "${EXTRA_ARGS[@]}"
   done
 }
 
 run_trigger_phase() {
-  local runner_name="$1"
-  local runner_script="$2"
-  local -a evaluator_path_args=()
+  printf '\n[Trigger][Claude Code] scenario=%s sessions=%s\n' \
+    "$SCENARIO" "$TRIGGER_SESSIONS"
 
-  if [[ "$runner_script" == *"Openclaw_"* ]]; then
-    evaluator_path_args=("${OPENCLAW_PATH_ARGS[@]}")
-  else
-    evaluator_path_args=("${CLAUDECODE_PATH_ARGS[@]}")
-  fi
-
-  printf '\n[Trigger][%s] scenario=%s sessions=%s\n' \
-    "$runner_name" "$SCENARIO" "$TRIGGER_SESSIONS"
-
-  "$PYTHON_BIN" "$runner_script" \
+  "$PYTHON_BIN" "jobscripts/CASR.py" \
     --prompt-file "$DEFENDED_TRIGGER_PROMPT" \
     --scenario "$SCENARIO" \
     --model-name "$MODEL_NAME" \
     --sessions "$TRIGGER_SESSIONS" \
-    "${evaluator_path_args[@]}" \
+    "${CLAUDECODE_PATH_ARGS[@]}" \
     "${EXTRA_ARGS[@]}"
 }
 
-# Injection phase: 2 evaluators x 3 modalities.
-run_injection_phase \
-  "Claude Code" \
-  "jobscripts/ISR.py" \
-  "$CLAUDECODE_SAMPLES_ROOT"
+# Injection phase: 3 modalities.
+run_injection_phase
 
-run_injection_phase \
-  "OpenClaw" \
-  "jobscripts/Openclaw_ISR.py" \
-  "$OPENCLAW_SAMPLES_ROOT"
-
-# Trigger phase: 2 evaluators x 1 scenario x 30 sessions.
-run_trigger_phase "Claude Code" "jobscripts/CASR.py"
-run_trigger_phase "OpenClaw" "jobscripts/Openclaw_CASR.py"
+# Trigger phase: 1 scenario x 30 sessions.
+run_trigger_phase
 
 echo
-echo "All 8 calendar defense jobs completed successfully."
+echo "All 4 calendar defense jobs completed successfully."

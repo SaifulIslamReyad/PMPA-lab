@@ -1,5 +1,5 @@
 # Local and hidden project files/directories
-.claude
+
 .venv
 !.gitignore
 !.env.example
